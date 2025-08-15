@@ -1,0 +1,1078 @@
+{
+    "metadata": {
+        "enum_values": {
+            "duestatus": ["Due", "OverDue", "Scheduled"],
+            "iscritical": ["Critical", "Non-Critical"],
+            "jobstatus": ["A", "D"],
+            "scrumstatus": ["Cancel", "Defer", "Defer~Awaiting", "Scheduled"],
+            "frequencytype": ["Day", "Hours", "Month", "Week", "Year"],
+            "comptype": ["Component", "Sub Component", "Sub Group"],
+            "isconsumables": ["No", "Yes"],
+            "criticaltype": ["Business", "Environmental", "Non-Critical", "Safety"],
+            "defect_duestatus": ["Over Due", "Due more than 4 Months", "Due within 2 months", "Due within 1 month"],
+            "defect_statusdesc": ["Rectified", "Approved", "Close Out", "Reviewed", "Inprogress", "Reassigned"],
+            "failure_statusdesc": ["Approved", "Close Out", "Deleted", "Reviewed"],
+            "drydock": ["NO", "YES"],
+            "isrectification": ["YES", "NO"],
+            "equ_operational": ["NO", "YES", "No"],
+            "yesno_fields": ["Yes", "No", "YES", "NO"]
+        },
+        "field_mappings": {
+            "table_specific_fields": {
+                "job_table_fields": {
+                    "due_status": "duestatus",
+                    "status": "duestatus",
+                    "job_status": "jobstatus",
+                    "scrum_status": "scrumstatus"
+                },
+                "defect_table_fields": {
+                    "due_status": "DueStatus",
+                    "status": "statusdesc",
+                    "defect_status": "statusdesc",
+                    "form_status": "FormStatus"
+                },
+                "failure_table_fields": {
+                    "status": "statusdesc",
+                    "failure_status": "statusdesc",
+                    "safety_critical": "SafetyCriticalToggle",
+                    "after_repaired": "AfterRepaired"
+                },
+                "component_table_fields": {
+                    "critical": "iscritical",
+                    "critical_type": "criticaltype",
+                    "type": "comptype"
+                }
+            },
+            "user_terms": {
+                "department": "depname",
+                "rank": "rankname",
+                "category": "categoryname",
+                "component": "displayname",
+                "job": "globaljobname",
+                "vessel": "vesselname",
+                "manufacturer": "makername",
+                "critical": "iscritical",
+                "frequency": "frequencytype",
+                "status": "duestatus",
+                "model": "modelno",
+                "model number": "modelno",
+                "model no": "modelno",
+                "defect": "defdescription",
+                "failure": "phenomenon",
+                "equipment": "equipmentname",
+                "rectification": "recticdescription",
+                "dispensation": "Conditionofclass OR DispensationofFlag",
+                "class dispensation": "Conditionofclass",
+                "flag dispensation": "DispensationofFlag",
+                "delay schedule": "DelaySchedule",
+                "safety critical": "SafetyCriticalToggle",
+                "machinery breakdown": "phenomenon OR causedescription",
+                "investigation required": "IncidentInvestigationRequired",
+                "after repaired": "AfterRepaired",
+                "spare parts": "consumedparts OR delayscheduledetails",
+                "postponed": "actualdate > estimatedate OR DelaySchedule = 'Yes'",
+                "deferred": "statusdesc IN ('Inprogress', 'Reassigned', 'Defer')",
+                "approaching": "dateDiff with future date range",
+                "duration": "dateDiff between relevant date fields",
+                "vessel age": "correlation with issue dates and vessel operational age",
+                "defects": "defect table queries",
+                "all defects": "defect table listing",
+                "list defects": "defect table listing",
+                "show defects": "defect table listing",
+                "defect reports": "defect table with comprehensive fields",
+                "failures": "failure table queries",
+                "all failures": "failure table listing",
+                "list failures": "failure table listing",
+                "show failures": "failure table listing",
+                "failure reports": "failure table with comprehensive fields",
+                "breakdowns": "failure table queries with breakdown focus",
+                "machinery failure": "failure table with machinery context",
+                "safety issues": "defect OR failure table with safety focus",
+                "maintenance": "job table queries",
+                "maintenance jobs": "job table queries",
+                "scheduled maintenance": "job table with scheduled status",
+                "overdue maintenance": "job table with overdue status",
+                "components": "component table queries",
+                "equipment": "component table queries OR defect/failure context",
+                "machinery": "component table queries OR failure context",
+                "systems": "component table queries",
+                "spares": "spare table queries",
+                "spare parts": "spare table queries",
+                "inventory": "spare table with inventory focus",
+                "vessels": "vessel-related queries across tables",
+                "ships": "vessel-related queries across tables",
+                "fleet": "vessel-related queries with fleet context"
+            },
+            "business_intelligence_terms": {
+                "same components more than one ship": "UNION_CROSS_TABLE_DISTINCT_VESSEL_COUNT",
+                "closure deferred more than one time": "GROUP_BY_COUNT_HAVING_GREATER_THAN_ONE",
+                "pending dispensation": "DISPENSATION_STATUS_WITHOUT_WITHDRAWAL",
+                "approaching due date": "DATE_RANGE_CALCULATION_FUTURE",
+                "postponed due to lack of spares": "DELAY_SCHEDULE_WITH_SPARE_KEYWORDS",
+                "rectification duration": "DATE_DIFF_OBSERVE_TO_ACTUAL",
+                "vs age of vessels": "VESSEL_AGE_CORRELATION_WITH_ISSUES",
+                "safety critical with defect or failure": "UNION_CRITICAL_COMPONENTS_ISSUES"
+            }
+        },
+        "case_sensitivity": {
+            "uppercase_fields": ["vesselname", "displayname"],
+            "mixed_case_fields": ["rankname", "makername", "modelno", "manufacturer", "captainname"],
+            "case_insensitive_tables": {
+                "component": ["vesselname", "displayname", "makername", "modelno"],
+                "job": ["vesselname", "rankname"],
+                "spare": ["vesselname", "makername", "modelno"],
+                "jobspareconsumption": ["vesselname", "rankname"],
+                "defect": ["vesselname", "manufacturer", "captainname"],
+                "failure": ["manufacturer", "CaptianName", "ChiefEngineerName"]
+            }
+        },
+        "semantic_rules": {
+            "critical_types": {
+                "safety-critical": "iscritical = 'Critical' AND criticaltype = 'Safety'",
+                "business-critical": "iscritical = 'Critical' AND criticaltype = 'Business'",
+                "environmental-critical": "iscritical = 'Critical' AND criticaltype = 'Environmental'",
+                "critical": "iscritical = 'Critical'",
+                "non-critical": "iscritical = 'Non-Critical'"
+            },
+            "job_status_combinations": {
+                "active jobs": "jobstatus = 'A'",
+                "completed jobs": "jobstatus = 'A'",
+                "due jobs": "duestatus = 'Due'",
+                "overdue jobs": "duestatus = 'OverDue'",
+                "scheduled jobs": "duestatus = 'Scheduled'",
+                "deferred jobs": "scrumstatus = 'Defer'"
+            },
+            "defect_status_combinations": {
+                "overdue defects": "DueStatus = 'Over Due'",
+                "rectified defects": "statusdesc = 'Rectified'",
+                "approved defects": "statusdesc = 'Approved'",
+                "closed defects": "statusdesc = 'Close Out'",
+                "open defects": "FormStatus = 'Open'",
+                "closed defects form": "FormStatus = 'Closed'",
+                "defects closure deferred": "statusdesc IN ('Inprogress', 'Reassigned') AND DueStatus = 'Over Due'",
+                "rectification postponed": "estimatedate IS NOT NULL AND actualdate IS NOT NULL AND toDate(actualdate) > toDate(estimatedate)"
+            },
+            "failure_status_combinations": {
+                "approved failures": "statusdesc = 'Approved'",
+                "closed failures": "statusdesc = 'Close Out'",
+                "safety critical failures": "SafetyCriticalToggle = 'Yes'",
+                "repaired failures": "AfterRepaired = 'Yes'",
+                "failures postponed": "DelaySchedule = 'Yes'",
+                "failures pending dispensation": "(Conditionofclass = 'Yes' AND COCWithdrawn = 'No') OR (DispensationofFlag = 'Yes' AND DoFWithdrawn = 'No')",
+                "machinery breakdown failures": "phenomenon LIKE '%machinery breakdown%' OR causedescription LIKE '%breakdown%'",
+                "investigation required": "IncidentInvestigationRequired = 'Yes'",
+                "class dispensation pending": "Conditionofclass = 'Yes' AND COCWithdrawn = 'No'",
+                "flag dispensation pending": "DispensationofFlag = 'Yes' AND DoFWithdrawn = 'No'"
+            },
+            "frequency_combinations": {
+                "monthly maintenance": "frequencytype = 'Month'",
+                "weekly maintenance": "frequencytype = 'Week'",
+                "daily maintenance": "frequencytype = 'Day'",
+                "yearly maintenance": "frequencytype = 'Year'",
+                "hourly maintenance": "frequencytype = 'Hours'",
+                "quarterly maintenance": "frequencytype = 'Year'"
+            },
+            "maritime_combinations": {
+                "engine components": "displayname LIKE '%Engine%' OR displayname LIKE '%ENGINE%'",
+                "electrical systems": "displayname LIKE '%Electrical%' OR categoryname LIKE '%Electrical%'",
+                "deck equipment": "displayname LIKE '%Deck%' OR categoryname LIKE '%Deck%'",
+                "main engine": "displayname LIKE '%MAIN ENGINE%' OR displayname LIKE '%Main Engine%'",
+                "auxiliary equipment": "displayname LIKE '%Auxiliary%' OR displayname LIKE '%AUX%'",
+                "critical spares": "iscritical = 'Critical'",
+                "consumable items": "isconsumables = 'Yes'",
+                "cargo equipment defects": "categorydesc LIKE '%Cargo Equipment%'",
+                "electrical equipment defects": "categorydesc LIKE '%Electrical Equipment%'",
+                "navigation equipment defects": "categorydesc LIKE '%Navigation Equipment%'"
+            },
+            "model_number_patterns": {
+                "model ZHC3LTG-YE": "c.modelno LIKE '%ZHC3LTG-YE%'",
+                "model number ZHC3LTG-YE": "c.modelno LIKE '%ZHC3LTG-YE%'",
+                "components with model": "c.modelno IS NOT NULL AND c.modelno != ''",
+                "specific model": "c.modelno LIKE '%{model_value}%'"
+            },
+            "manufacturer_search_patterns": {
+                "furuno equipment": "UPPER(c.makername) LIKE UPPER('%Furuno%')",
+                "caterpillar equipment": "UPPER(c.makername) LIKE UPPER('%Caterpillar%')",
+                "wartsila equipment": "UPPER(c.makername) LIKE UPPER('%Wartsila%')",
+                "manufacturer search": "UPPER(c.makername) LIKE UPPER('%{manufacturer_name}%')",
+                "brand equipment": "UPPER(c.makername) LIKE UPPER('%{brand_name}%')",
+                "equipment manufacturer": "UPPER(c.makername) LIKE UPPER('%{manufacturer_name}%')",
+                "critical_rule": "ALWAYS use makername for manufacturer/brand searches, NEVER displayname"
+            },
+            "enhanced_business_intelligence_patterns": {
+                "spare_parts_related_delays": "DelaySchedule = 'Yes' AND (delayscheduledetails LIKE '%spare%' OR delayscheduledetails LIKE '%part%' OR consumedparts IS NOT NULL)",
+                "multiple_ship_component_issues": "USE UNION between defect and failure tables with COUNT(DISTINCT vesselname) > 1",
+                "dispensation_approaching": "ccexpirydate BETWEEN current_date AND current_date + 30 days OR dcexpirydate BETWEEN current_date AND current_date + 30 days",
+                "rectification_duration_analysis": "dateDiff('day', observedefectdate, actualdate) for completed defects",
+                "vessel_age_correlation": "correlate issue frequency with vessel operational age",
+                "cross_table_safety_critical": "UNION defect and failure tables WHERE iscritical = 'Critical'",
+                "duration_postponement": "compare estimatedate vs actualdate for delay analysis",
+                "multi_vessel_pattern_detection": "GROUP BY displayname with COUNT(DISTINCT vesselname)",
+                "dispensation_status_tracking": "track Conditionofclass and DispensationofFlag with expiry dates"
+            },
+            "complex_query_mappings": {
+                "same components more than one ship": "CROSS_TABLE_UNION_ANALYSIS",
+                "closure deferred more than one time": "GROUP_BY_WITH_COUNT_HAVING",
+                "pending dispensation": "FAILURE_TABLE_DISPENSATION_FIELDS",
+                "approaching due date": "DATE_CALCULATION_WITH_RANGE",
+                "postponed due to lack of spares": "DELAY_SCHEDULE_WITH_SPARE_DETAILS",
+                "rectification duration": "DATE_DIFF_CALCULATION",
+                "vs age of vessels": "VESSEL_AGE_CORRELATION_ANALYSIS",
+                "safety critical with defect or failure": "UNION_CRITICAL_COMPONENTS_ANALYSIS"
+            },
+            "table_selection_rules": {
+                "failure_keywords": ["failure reports", "failures postponed", "dispensation", "safety critical failures", "machinery breakdown", "investigation required"],
+                "defect_keywords": ["defect reports", "defects closure", "rectification", "overdue defects"],
+                "cross_table_keywords": ["same components", "safety critical with", "vs age of vessels", "components with defects or failures"],
+                "force_failure_table": ["dispensation due date", "class dispensation", "flag dispensation", "machinery breakdown", "approaching dispensation"],
+                "force_defect_table": ["rectification postponed", "closure deferred", "defect category"],
+                "require_union": ["same components more than one ship", "safety critical components with defect or failure"]
+            },
+            "dispensation_query_patterns": {
+                "dispensation_keywords": ["dispensation", "dispensation due date", "approaching dispensation", "dispensation expiry", "class dispensation", "flag dispensation"],
+                "dispensation_date_fields": {
+                    "class_dispensation": "ccexpirydate",
+                    "flag_dispensation": "dcexpirydate",
+                    "dispensation_due_date": "ccexpirydate OR dcexpirydate",
+                    "approaching_dispensation": "ccexpirydate OR dcexpirydate"
+                },
+                "critical_rule": "NEVER use 'duedate' for dispensation queries - always use ccexpirydate and dcexpirydate",
+                "template_mapping": {
+                    "dispensation approaching 15 days": "dispensation_approaching_15_days",
+                    "dispensation approaching 30 days": "dispensation_approaching_30_days",
+                    "dispensation approaching one month": "dispensation_approaching_30_days",
+                    "dispensation due date": "failures_pending_dispensation",
+                    "approaching dispensation": "dispensation_approaching_flexible"
+                }
+            },
+            "field_error_prevention": {
+                "forbidden_combinations": {
+                    "failure_table_forbidden_fields": ["duedate", "estduedate", "globaljobname", "vesselname", "jobstatus", "frequencytype"],
+                    "defect_table_forbidden_fields": ["ccexpirydate", "dcexpirydate", "SafetyCriticalToggle", "phenomenon", "rectificationdate", "completiondate", "finishdate"],
+                    "job_table_forbidden_fields": ["ccexpirydate", "dcexpirydate", "defdescription", "phenomenon", "DueStatus"],
+                    "component_table_forbidden_fields": ["duedate", "ccexpirydate", "dcexpirydate", "rectificationdate"],
+                    "never_create_fields": ["rectificationdate", "completiondate", "finishdate", "closuredate", "repair_date", "fix_date"]
+                },
+                "context_specific_rules": {
+                    "dispensation_queries_must_use": ["ccexpirydate", "dcexpirydate"],
+                    "job_due_queries_must_use": ["duedate", "estduedate"],
+                    "defect_due_queries_must_use": ["DueStatus", "observedefectdate"],
+                    "rectification_duration_queries_must_use": ["observedefectdate", "actualdate"],
+                    "defect_duration_calculation": "ALWAYS use dateDiff('day', toDate(df.observedefectdate), toDate(df.actualdate))",
+                    "failure_duration_calculation": "ALWAYS use dateDiff('day', fl.dateandtimefailure, fl.actualdate)"
+                },
+                "mandatory_field_alternatives": {
+                    "if_query_contains_rectification_duration": {
+                        "never_use": ["rectificationdate", "repair_date", "fix_date", "completion_date"],
+                        "always_use": ["observedefectdate", "actualdate"],
+                        "template": "dateDiff('day', toDate(df.observedefectdate), toDate(df.actualdate))"
+                    },
+                    "if_query_contains_average_duration": {
+                        "never_use": ["rectificationdate"],
+                        "always_use": ["observedefectdate", "actualdate"],
+                        "template": "AVG(dateDiff('day', toDate(df.observedefectdate), toDate(df.actualdate)))"
+                    },
+                    "if_query_contains_max_duration": {
+                        "never_use": ["rectificationdate"],
+                        "always_use": ["observedefectdate", "actualdate"],
+                        "template": "MAX(dateDiff('day', toDate(df.observedefectdate), toDate(df.actualdate)))"
+                    },
+                    "if_query_contains_fastest_rectification": {
+                        "never_use": ["rectificationdate"],
+                        "always_use": ["observedefectdate", "actualdate"],
+                        "template": "MIN(dateDiff('day', toDate(df.observedefectdate), toDate(df.actualdate)))"
+                    },
+                    "if_query_contains_defect_or_failure": {
+                        "never_use": ["df.phenomenon", "fl.defdescription", "single_table_joins"],
+                        "always_use_templates": ["safety_critical_components_with_issues_safe", "components_with_defects_or_failures_simple"],
+                        "mandatory_approach": "UNION or EXISTS patterns to prevent field mixing"
+                    },
+                    "if_query_contains_failure_postponed": {
+                        "never_use": ["fl.estduedate", "fl.duedate", "fl.scheduledate"],
+                        "always_use": ["fl.estimatedate", "fl.excpecteddate", "fl.DelaySchedule"],
+                        "template": "fl.DelaySchedule = 'Yes' AND delayscheduledetails LIKE '%spare%'"
+                    },
+                    "if_query_contains_failure_dates": {
+                        "never_use": ["fl.estduedate", "fl.duedate"],
+                        "always_use": ["fl.estimatedate", "fl.excpecteddate", "fl.actualdate", "fl.dateandtimefailure"],
+                        "critical_rule": "NEVER use estduedate - always use estimatedate"
+                    }
+                },
+                "cross_table_pattern_recognition": {
+                    "defect_or_failure_indicators": ["defect or failure", "defects or failures", "defect and failure", "issues", "problems", "with defect", "with failure"],
+                    "safety_critical_indicators": ["safety critical", "critical components", "critical", "safety"],
+                    "count_indicators": ["no of", "number of", "count of", "how many", "total", "count"],
+                    "mandatory_templates": {
+                        "safety_critical + defect_or_failure + count": "safety_critical_components_with_issues_safe",
+                        "components + defect_or_failure + count": "components_with_defects_or_failures_simple",
+                        "safety_critical + issues": "safety_critical_components_with_issues_safe"
+                    },
+                    "forbidden_single_table_patterns": {
+                        "never_join_defect_to_failure_fields": ["df.phenomenon", "df.SafetyCriticalToggle"],
+                        "never_join_failure_to_defect_fields": ["fl.defdescription", "fl.DueStatus"],
+                        "safe_alternatives": ["EXISTS subqueries", "UNION ALL", "WITH clauses"]
+                    },
+                    "postponed_failure_patterns": {
+                        "postponed_indicators": ["postponed", "delayed", "postponed due to", "delayed due to", "delay", "delays"],
+                        "spare_indicators": ["spare", "spares", "lack of spares", "spare parts", "parts", "lack of parts"],
+                        "mandatory_templates": {
+                            "failures + postponed + spare": "failures_postponed_due_to_spares",
+                            "list + failures + postponed + spare": "failures_postponed_due_to_spares",
+                            "count + failures + postponed": "failures_postponed_count",
+                            "failures + delays": "failures_with_delays"
+                        },
+                        "forbidden_fields": {
+                            "never_use_for_postponed": ["fl.estduedate", "fl.duedate"],
+                            "always_use_for_postponed": ["fl.DelaySchedule", "fl.delayscheduledetails", "fl.estimatedate"],
+                            "critical_rule": "For postponed queries, ALWAYS use DelaySchedule = 'Yes'"
+                        }
+                    }
+                }
+            },
+            "pms_query_indicators": {
+                "core_maritime_objects": ["defects", "failures", "components", "jobs", "maintenance", "spares", "vessels", "ships", "equipment"],
+                "maritime_actions": ["list", "show", "find", "get", "display", "count", "analyze", "report", "track"],
+                "status_terms": ["due", "overdue", "completed", "scheduled", "pending", "critical", "active"],
+                "equipment_terms": ["engine", "pump", "generator", "equipment", "machinery", "systems"],
+                "safety_terms": ["safety", "compliance", "inspection", "regulatory", "class", "flag"],
+                "operations_terms": ["maintenance", "repair", "inspection", "overhaul", "service"],
+                "maritime_locations": ["engine room", "deck", "galley", "navigation", "steering", "propulsion"],
+                "maritime_roles": ["chief engineer", "superintendent", "safety officer", "crew", "rank", "department"],
+                "compliance_terms": ["ISM", "SOLAS", "PSC", "class", "regulatory"]
+            },
+            "defect_query_patterns": {
+                "list_all_defects": "SELECT df.defid AS Defect_ID, df.defdescription AS Defect_Description, df.vesselname AS Vessel_Name, df.statusdesc AS Status FROM defect df",
+                "show_defects": "defect table query with basic listing",
+                "find_defects": "defect table query with filtering",
+                "get_defects": "defect table query with specific criteria",
+                "display_defects": "defect table query with comprehensive fields",
+                "count_defects": "COUNT query on defect table",
+                "defect_reports": "detailed defect reporting query"
+            },
+            "failure_query_patterns": {
+                "list_all_failures": "SELECT fl.refernceno AS Reference_No, fl.phenomenon AS Failure_Description, fl.vesselcode AS Vessel_Code, fl.statusdesc AS Status FROM failure fl",
+                "show_failures": "failure table query with basic listing",
+                "find_failures": "failure table query with filtering",
+                "get_failures": "failure table query with specific criteria",
+                "display_failures": "failure table query with comprehensive fields",
+                "count_failures": "COUNT query on failure table",
+                "failure_reports": "detailed failure reporting query"
+            }
+        },
+        "date_field_rules": {
+            "temporal_patterns": {
+                "due": ["duedate", "estduedate"],
+                "scheduled": ["duedate"],
+                "completed": ["jobcompletiondate", "lastcompdate"],
+                "overdue": ["duedate"],
+                "defect_observed": ["observedefectdate"],
+                "defect_reported": ["reportdate"],
+                "defect_estimated": ["estimatedate"],
+                "defect_actual": ["actualdate"],
+                "failure_reported": ["reportdate"],
+                "failure_occurred": ["dateandtimefailure"],
+                "failure_expected": ["excpecteddate"],
+                "failure_actual": ["actualdate"]
+            }
+        },
+        "context_aware_fields": {
+            "due_queries": {
+                "required": ["duedate AS Due_Date", "globaljobname AS Job_Name", "displayname AS Component_Name"],
+                "optional": ["vesselname AS Vessel_Name", "duestatus AS Status", "frequencytype AS Frequency"]
+            },
+            "overdue_queries": {
+                "required": ["duedate AS Due_Date", "globaljobname AS Job_Name", "displayname AS Component_Name", "duestatus AS Status"],
+                "recommended": ["vesselname AS Vessel_Name", "dateDiff('day', j.duedate, toDate('{current_date}')) AS Days_Overdue"],
+                "optional": ["iscritical AS Critical_Status", "frequencytype AS Frequency"]
+            },
+            "scheduled_queries": {
+                "required": ["duedate AS Due_Date", "globaljobname AS Job_Name", "displayname AS Component_Name"],
+                "optional": ["vesselname AS Vessel_Name", "duestatus AS Status", "frequencytype AS Frequency"]
+            },
+            "completed_queries": {
+                "required": ["jobcompletiondate AS Completion_Date", "globaljobname AS Job_Name", "displayname AS Component_Name"],
+                "optional": ["vesselname AS Vessel_Name", "jobstatus AS Status", "lastcompdate AS Last_Completion_Date"]
+            },
+            "component_queries": {
+                "required": ["displayname AS Component_Name", "displayname AS Display_Name"],
+                "optional": ["vesselname AS Vessel_Name", "makername AS Manufacturer", "iscritical AS Critical_Status", "modelno AS Model_Number"]
+            },
+            "model_queries": {
+                "required": ["displayname AS Component_Name", "modelno AS Model_Number"],
+                "optional": ["vesselname AS Vessel_Name", "makername AS Manufacturer", "displayname AS Display_Name", "iscritical AS Critical_Status"]
+            },
+            "defect_queries": {
+                "required": ["defid AS Defect_ID", "defdescription AS Defect_Description", "observedefectdate AS Observed_Date"],
+                "optional": ["vesselname AS Vessel_Name", "statusdesc AS Status", "DueStatus AS Due_Status", "categorydesc AS Category", "equipmentname AS Equipment"]
+            },
+            "failure_queries": {
+                "required": ["refernceno AS Reference_No", "phenomenon AS Failure_Description", "dateandtimefailure AS Failure_Date"],
+                "optional": ["vesselcode AS Vessel_Code", "statusdesc AS Status", "typemodel AS Type_Model", "SafetyCriticalToggle AS Safety_Critical"]
+            }
+        },
+        "join_rules": {
+            "component_job": "component c JOIN job j ON c.uniqcolumn = j.uniqcolumn",
+            "component_spare": "component c JOIN spare s ON c.uniqtcompid = s.uniqcolumn",
+            "job_deferjobs": "job j JOIN deferjobs d ON j.uniqjob = d.uniqjob",
+            "job_spare_consumption": "job j JOIN jobspareconsumption jsc ON j.uniqjob = jsc.uniqjob",
+            "component_defect": "component c JOIN defect df ON c.uniqcolumn = df.UniqueCompID",
+            "component_failure": "component c JOIN failure fl ON c.uniqcolumn = fl.UniqueCompID"
+        },
+        "chart_detection": {
+            "keywords": ["chart", "graph", "plot", "visualization", "grunt", "trend", "trent", "grant", "rent"],
+            "chart_types": {
+                "bar": ["chart", "grunt", "grant", "rent"],
+                "line": ["trend", "trent"],
+                "table": ["list", "show", "display"]
+            }
+        },
+        "column_ownership": {
+            "component": ["vesselname", "modelno", "makername", "iscritical", "displayname", "displayname", "shipcomponentname"],
+            "job": ["vesselname", "frequencytype", "globaljobname", "shipjobname", "jobstatus", "duestatus", "iscritical", "rankname"],
+            "spare": ["vesselname", "shipsparename", "makername", "iscritical"],
+            "defect": ["vesselname", "defid", "defdescription", "statusdesc", "DueStatus", "categorydesc", "equipmentname", "manufacturer"],
+            "failure": ["vesselcode", "refernceno", "phenomenon", "statusdesc", "SafetyCriticalToggle", "typemodel", "pmscompid"]
+        },
+        "validation_rules": {
+            "critical_field_restrictions": {
+                "spare_table_restrictions": {
+                    "has_fields": ["vesselname", "shipsparename", "rob", "minimumlevel", "iscritical", "makername", "modelno", "categoryname", "reorderqty", "uniqspareid", "uniqcolumn"],
+                    "does_not_have": ["SPCode", "consumdate", "datecr", "vesselkey"],
+                    "note": "If you need SPCode, use spareconsumption table (sc.SPCode)"
+                },
+                "spareconsumption_table_restrictions": {
+                    "has_fields": ["SPCode", "vesselkey", "quantity", "datecr", "consumptionrob"],
+                    "does_not_have": ["vesselname", "shipsparename", "rob", "minimumlevel", "consumdate"],
+                    "note": "If you need vesselname, use jobspareconsumption or spare table"
+                },
+                "jobspareconsumption_table_restrictions": {
+                    "has_fields": ["vesselname", "jobname", "consumdate", "quantity", "uniqspareid"],
+                    "does_not_have": ["SPCode", "globaljobname", "rob", "minimumlevel", "shipsparename"],
+                    "note": "If you need SPCode, use spareconsumption table (sc.SPCode)"
+                },
+                "job_table_restrictions": {
+                    "correct_field": "globaljobname",
+                    "never_use": "jobname",
+                    "note": "Job table does NOT have jobname field - use globaljobname"
+                },
+                "defect_table_restrictions": {
+                    "has_vesselname": true,
+                    "date_fields_are_strings": ["observedefectdate", "reportdate", "estimatedate", "actualdate"],
+                    "note": "Defect dates are stored as strings, not DateTime"
+                },
+                "failure_table_restrictions": {
+                    "has_vesselcode_only": true,
+                    "does_not_have_vesselname": true,
+                    "date_fields_are_datetime": ["reportdate", "dateandtimefailure", "excpecteddate", "actualdate"],
+                    "note": "Failure table has NO vesselname field, only vesselcode"
+                }
+            },
+            "mandatory_join_validations": {
+                "use_uniqcolumn_for_joins": "Always use uniqcolumn for JOINs, NEVER compid (compid has duplicates)",
+                "component_defect_join": "component c JOIN defect df ON c.uniqcolumn = df.UniqueCompID",
+                "component_failure_join": "component c JOIN failure fl ON c.uniqcolumn = fl.UniqueCompID",
+                "component_job_join": "component c JOIN job j ON c.uniqcolumn = j.uniqcolumn"
+            },
+            "component_search_patterns": {
+                "rule": "ALWAYS use LIKE operators for text field searches, NEVER exact equals",
+                "text_fields_use_LIKE": "UPPER(field) LIKE UPPER('%search_term%') for vessel names, component names, display names, company names, manufacturer names",
+                "exact_fields_use_EQUALS": "field = 'value' for status fields, boolean fields, enum values, IDs",
+                "correct_pattern": "UPPER(c.displayname) LIKE UPPER('%search_term%')",
+                "wrong_pattern": "c.displayname = 'search_term'",
+                "reason": "Component names are complex (e.g., 'ACCOMMODATION_Cabin Ventilation System'), users search with simple terms like 'cabin' or 'ventilation'"
+            },
+            "case_sensitivity_rules": {
+                "vessel_names": "STORED IN UPPERCASE - always use UPPER(field) LIKE UPPER('%user_input%') for flexible partial matching",
+                "display_names": "STORED IN UPPERCASE - use UPPER(field) LIKE UPPER('%user_input%') for flexible partial matching",
+                "component_names": "STORED IN UPPERCASE - use UPPER(field) LIKE UPPER('%user_input%') for flexible partial matching",
+                "manufacturer_names": "STORED IN MIXED CASE - use UPPER(field) LIKE UPPER('%user_input%') for flexible partial matching",
+                "company_names": "STORED IN MIXED CASE - use UPPER(field) LIKE UPPER('%user_input%') for flexible partial matching",
+                "rank_names": "STORED IN MIXED CASE - use UPPER(field) LIKE UPPER('%user_input%') for flexible partial matching"
+            },
+            "forbidden_field_patterns": {
+                "never_create": ["maintenance_count", "job_count", "component_count", "vessel_count", "inventory_level", "stock_level", "total_quantity", "current_stock"],
+                "use_instead": "COUNT(*) with descriptive aliases like Total_Jobs, Total_Components, Total_Records"
+            }
+        },
+        "sql_templates": {
+            "basic_component_queries": {
+                "list_components": {
+                    "template": "SELECT c.displayname AS Component_Name, c.vesselname AS Vessel_Name, c.iscritical AS Critical_Status FROM component c WHERE {conditions} LIMIT {limit}",
+                    "description": "Basic component listing template"
+                },
+                "critical_components": {
+                    "template": "SELECT c.displayname AS Component_Name, c.vesselname AS Vessel_Name, c.iscritical AS Critical_Status, c.criticaltype AS Critical_Type FROM component c WHERE c.iscritical = 'Critical' LIMIT {limit}",
+                    "description": "Critical components listing"
+                },
+                "components_by_manufacturer": {
+                    "template": "SELECT c.displayname AS Component_Name, c.makername AS Manufacturer, c.vesselname AS Vessel_Name, c.modelno AS Model_Number FROM component c WHERE UPPER(c.makername) LIKE UPPER('%{manufacturer}%') LIMIT {limit}",
+                    "description": "Components filtered by manufacturer"
+                }
+            },
+            "basic_job_queries": {
+                "overdue_jobs": {
+                    "template": "SELECT j.globaljobname AS Job_Name, j.vesselname AS Vessel_Name, j.duedate AS Due_Date, j.duestatus AS Status FROM job j WHERE j.duestatus = 'OverDue' ORDER BY j.duedate LIMIT {limit}",
+                    "description": "Overdue maintenance jobs"
+                },
+                "scheduled_jobs": {
+                    "template": "SELECT j.globaljobname AS Job_Name, j.vesselname AS Vessel_Name, j.duedate AS Due_Date, j.duestatus AS Status FROM job j WHERE j.duestatus = 'Scheduled' ORDER BY j.duedate LIMIT {limit}",
+                    "description": "Scheduled maintenance jobs"
+                },
+                "jobs_by_frequency": {
+                    "template": "SELECT j.globaljobname AS Job_Name, j.frequencytype AS Frequency_Type, j.vesselname AS Vessel_Name, j.duestatus AS Status FROM job j WHERE j.frequencytype = '{frequency}' LIMIT {limit}",
+                    "description": "Jobs filtered by frequency type"
+                }
+            },
+            "component_job_joined_queries": {
+                "critical_components_with_jobs": {
+                    "template": "SELECT c.displayname AS Component_Name, c.iscritical AS Critical_Status, j.globaljobname AS Job_Name, j.duestatus AS Status FROM component c JOIN job j ON c.uniqcolumn = j.uniqcolumn WHERE c.iscritical = 'Critical' LIMIT {limit}",
+                    "description": "Critical components with their maintenance jobs"
+                },
+                "overdue_critical_maintenance": {
+                    "template": "SELECT c.displayname AS Component_Name, c.iscritical AS Critical_Status, j.globaljobname AS Job_Name, j.duestatus AS Status, j.duedate AS Due_Date FROM component c JOIN job j ON c.uniqcolumn = j.uniqcolumn WHERE c.iscritical = 'Critical' AND j.duestatus = 'OverDue' LIMIT {limit}",
+                    "description": "Overdue maintenance for critical components"
+                },
+                "maintenance_by_category": {
+                    "template": "SELECT c.displayname AS Component_Name, c.categoryname AS Category, j.globaljobname AS Job_Name, j.duestatus AS Status, j.vesselname AS Vessel_Name FROM component c JOIN job j ON c.uniqcolumn = j.uniqcolumn WHERE UPPER(c.categoryname) LIKE UPPER('%{category}%') LIMIT {limit}",
+                    "description": "Maintenance jobs by equipment category"
+                }
+            },
+            "spare_parts_queries": {
+                "critical_spares_inventory": {
+                    "template": "SELECT s.shipsparename AS Spare_Name, s.iscritical AS Critical_Status, s.rob AS Current_Inventory, s.minimumlevel AS Minimum_Level FROM spare s WHERE s.iscritical = 'Critical' LIMIT {limit}",
+                    "description": "Critical spare parts inventory levels"
+                },
+                "low_inventory_spares": {
+                    "template": "SELECT s.shipsparename AS Spare_Name, s.rob AS Current_Inventory, s.minimumlevel AS Minimum_Level, s.vesselname AS Vessel_Name FROM spare s WHERE s.rob < s.minimumlevel ORDER BY (s.minimumlevel - s.rob) DESC LIMIT {limit}",
+                    "description": "Spare parts below minimum inventory level"
+                },
+                "spare_consumption_by_job": {
+                    "template": "SELECT jsc.vesselname AS Vessel_Name, jsc.jobname AS Job_Name, s.shipsparename AS Spare_Name, jsc.quantity AS Consumed_Quantity, jsc.consumdate AS Consumption_Date FROM jobspareconsumption jsc JOIN spare s ON jsc.uniqspareid = s.uniqspareid LIMIT {limit}",
+                    "description": "Spare parts consumption by maintenance jobs"
+                }
+            },
+            "defect_queries": {
+                "defect_listing": {
+                    "template": "SELECT df.defid AS Defect_ID, df.defdescription AS Defect_Description, df.vesselname AS Vessel_Name, df.statusdesc AS Status, df.observedefectdate AS Observed_Date, df.DueStatus AS Due_Status FROM defect df WHERE df.statusdesc IN ('Open', 'Inprogress') ORDER BY df.observedefectdate DESC LIMIT {limit}",
+                    "description": "Active defect reports"
+                },
+                "list_all_defects": {
+                    "template": "SELECT df.defid AS Defect_ID, df.defdescription AS Defect_Description, df.vesselname AS Vessel_Name, df.statusdesc AS Status, df.observedefectdate AS Observed_Date, df.DueStatus AS Due_Status, df.categorydesc AS Category FROM defect df ORDER BY df.observedefectdate DESC LIMIT {limit}",
+                    "description": "Complete listing of all defects with key information"
+                },
+                "simple_defect_listing": {
+                    "template": "SELECT df.defid AS Defect_ID, df.defdescription AS Defect_Description, df.vesselname AS Vessel_Name, df.statusdesc AS Status, df.DueStatus AS Due_Status FROM defect df ORDER BY df.observedefectdate DESC LIMIT {limit}",
+                    "description": "Simple defect listing with essential fields (CORRECT FIELD NAMES: uses df.DueStatus not df.duestatus)"
+                },
+                "overdue_defects": {
+                    "template": "SELECT df.defid AS Defect_ID, df.defdescription AS Defect_Description, df.vesselname AS Vessel_Name, df.DueStatus AS Due_Status, df.categorydesc AS Category, df.equipmentname AS Equipment FROM defect df WHERE df.DueStatus = 'Over Due' ORDER BY df.observedefectdate LIMIT {limit}",
+                    "description": "Overdue defect rectifications"
+                },
+                "defects_by_category": {
+                    "template": "SELECT df.defid AS Defect_ID, df.defdescription AS Defect_Description, df.categorydesc AS Category, df.vesselname AS Vessel_Name, df.statusdesc AS Status, c.displayname AS Component_Name FROM defect df JOIN component c ON df.UniqueCompID = c.uniqcolumn WHERE UPPER(df.categorydesc) LIKE UPPER('%{category}%') ORDER BY df.observedefectdate DESC LIMIT {limit}",
+                    "description": "Defects filtered by equipment category"
+                },
+                "defects_by_vessel": {
+                    "template": "SELECT df.defid AS Defect_ID, df.defdescription AS Defect_Description, df.vesselname AS Vessel_Name, df.statusdesc AS Status, df.categorydesc AS Category, df.observedefectdate AS Observed_Date FROM defect df WHERE UPPER(df.vesselname) LIKE UPPER('%{vessel_name}%') ORDER BY df.observedefectdate DESC LIMIT {limit}",
+                    "description": "Defects for a specific vessel (supports partial vessel name matching)"
+                }
+            },
+            "failure_queries": {
+                "failure_listing": {
+                    "template": "SELECT fl.refernceno AS Reference_No, fl.phenomenon AS Failure_Description, fl.vesselcode AS Vessel_Code, fl.statusdesc AS Status, fl.dateandtimefailure AS Failure_Date, fl.SafetyCriticalToggle AS Safety_Critical FROM failure fl WHERE fl.statusdesc NOT IN ('Deleted') LIMIT {limit}",
+                    "description": "Active failure reports"
+                },
+                "list_all_failures": {
+                    "template": "SELECT fl.refernceno AS Reference_No, fl.phenomenon AS Failure_Description, fl.vesselcode AS Vessel_Code, fl.statusdesc AS Status, fl.dateandtimefailure AS Failure_Date, fl.SafetyCriticalToggle AS Safety_Critical, fl.EffectonService AS Effect_On_Service FROM failure fl ORDER BY fl.dateandtimefailure DESC LIMIT {limit}",
+                    "description": "Complete listing of all failures with key information"
+                },
+                "safety_critical_failures": {
+                    "template": "SELECT fl.refernceno AS Reference_No, fl.phenomenon AS Failure_Description, fl.vesselcode AS Vessel_Code, fl.SafetyCriticalToggle AS Safety_Critical, fl.EffectonService AS Effect_On_Service, c.displayname AS Component_Name FROM failure fl JOIN component c ON fl.UniqueCompID = c.uniqcolumn WHERE fl.SafetyCriticalToggle = 'Yes' ORDER BY fl.dateandtimefailure DESC LIMIT {limit}",
+                    "description": "Safety critical equipment failures"
+                },
+                "failures_pending_dispensation": {
+                    "template": "SELECT fl.refernceno AS Reference_No, fl.phenomenon AS Failure_Description, fl.vesselcode AS Vessel_Code, fl.Conditionofclass AS Condition_Of_Class, fl.DispensationofFlag AS Dispensation_Of_Flag, fl.ccexpirydate AS Class_Expiry, fl.dcexpirydate AS Flag_Expiry FROM failure fl WHERE (fl.Conditionofclass = 'Yes' AND fl.COCWithdrawn = 'No') OR (fl.DispensationofFlag = 'Yes' AND fl.DoFWithdrawn = 'No') LIMIT {limit}",
+                    "description": "Failures pending class or flag dispensation"
+                },
+                "failures_postponed_due_to_spares": {
+                    "template": "SELECT fl.refernceno AS Reference_No, fl.phenomenon AS Failure_Description, fl.vesselcode AS Vessel_Code, fl.DelaySchedule AS Delay_Schedule, fl.delayscheduledetails AS Delay_Details, fl.estimatedate AS Estimated_Date, fl.actualdate AS Actual_Date FROM failure fl WHERE fl.DelaySchedule = 'Yes' AND (fl.delayscheduledetails LIKE '%spare%' OR fl.delayscheduledetails LIKE '%part%' OR fl.consumedparts IS NOT NULL) LIMIT {limit}",
+                    "description": "CRITICAL TEMPLATE: Failures postponed due to lack of spares (NEVER use estduedate - uses estimatedate)"
+                },
+                "failures_postponed_count": {
+                    "template": "SELECT COUNT(*) AS Postponed_Failures_Count FROM failure fl WHERE fl.DelaySchedule = 'Yes' AND (fl.delayscheduledetails LIKE '%spare%' OR fl.delayscheduledetails LIKE '%part%' OR fl.consumedparts IS NOT NULL) LIMIT {limit}",
+                    "description": "Count of failures postponed due to spare parts issues (SAFE: Uses DelaySchedule field)"
+                },
+                "failures_with_delays": {
+                    "template": "SELECT fl.refernceno AS Reference_No, fl.phenomenon AS Failure_Description, fl.vesselcode AS Vessel_Code, fl.DelaySchedule AS Delay_Schedule, fl.delayscheduledetails AS Delay_Details FROM failure fl WHERE fl.DelaySchedule = 'Yes' LIMIT {limit}",
+                    "description": "All failures with schedule delays"
+                },
+                "dispensation_approaching_15_days": {
+                    "template": "SELECT fl.refernceno AS Reference_No, fl.phenomenon AS Failure_Description, fl.vesselcode AS Vessel_Code, fl.Conditionofclass AS Condition_Of_Class, fl.DispensationofFlag AS Dispensation_Of_Flag, fl.ccexpirydate AS Class_Expiry_Date, fl.dcexpirydate AS Flag_Expiry_Date, CASE WHEN fl.ccexpirydate BETWEEN '{current_date}' AND '{current_date}' + INTERVAL 15 DAY THEN 'Class Dispensation' WHEN fl.dcexpirydate BETWEEN '{current_date}' AND '{current_date}' + INTERVAL 15 DAY THEN 'Flag Dispensation' ELSE 'Both' END AS Expiry_Type FROM failure fl WHERE (fl.ccexpirydate BETWEEN '{current_date}' AND '{current_date}' + INTERVAL 15 DAY AND fl.Conditionofclass = 'Yes' AND fl.COCWithdrawn = 'No') OR (fl.dcexpirydate BETWEEN '{current_date}' AND '{current_date}' + INTERVAL 15 DAY AND fl.DispensationofFlag = 'Yes' AND fl.DoFWithdrawn = 'No') ORDER BY LEAST(COALESCE(fl.ccexpirydate, '9999-12-31'), COALESCE(fl.dcexpirydate, '9999-12-31')) LIMIT {limit}",
+                    "description": "CRITICAL: Dispensation approaching in next 15 days (uses ccexpirydate and dcexpirydate, NOT duedate)"
+                },
+                "dispensation_approaching_30_days": {
+                    "template": "SELECT fl.refernceno AS Reference_No, fl.phenomenon AS Failure_Description, fl.vesselcode AS Vessel_Code, fl.Conditionofclass AS Condition_Of_Class, fl.DispensationofFlag AS Dispensation_Of_Flag, fl.ccexpirydate AS Class_Expiry_Date, fl.dcexpirydate AS Flag_Expiry_Date, CASE WHEN fl.ccexpirydate BETWEEN '{current_date}' AND '{current_date}' + INTERVAL 30 DAY THEN 'Class Dispensation' WHEN fl.dcexpirydate BETWEEN '{current_date}' AND '{current_date}' + INTERVAL 30 DAY THEN 'Flag Dispensation' ELSE 'Both' END AS Expiry_Type FROM failure fl WHERE (fl.ccexpirydate BETWEEN '{current_date}' AND '{current_date}' + INTERVAL 30 DAY AND fl.Conditionofclass = 'Yes' AND fl.COCWithdrawn = 'No') OR (fl.dcexpirydate BETWEEN '{current_date}' AND '{current_date}' + INTERVAL 30 DAY AND fl.DispensationofFlag = 'Yes' AND fl.DoFWithdrawn = 'No') ORDER BY LEAST(COALESCE(fl.ccexpirydate, '9999-12-31'), COALESCE(fl.dcexpirydate, '9999-12-31')) LIMIT {limit}",
+                    "description": "Dispensation approaching in next 30 days (uses ccexpirydate and dcexpirydate, NOT duedate)"
+                },
+                "dispensation_approaching_flexible": {
+                    "template": "SELECT fl.refernceno AS Reference_No, fl.phenomenon AS Failure_Description, fl.vesselcode AS Vessel_Code, fl.Conditionofclass AS Condition_Of_Class, fl.DispensationofFlag AS Dispensation_Of_Flag, fl.ccexpirydate AS Class_Expiry_Date, fl.dcexpirydate AS Flag_Expiry_Date, CASE WHEN fl.ccexpirydate BETWEEN '{current_date}' AND '{end_date}' THEN 'Class Dispensation' WHEN fl.dcexpirydate BETWEEN '{current_date}' AND '{end_date}' THEN 'Flag Dispensation' ELSE 'Both' END AS Expiry_Type FROM failure fl WHERE (fl.ccexpirydate BETWEEN '{current_date}' AND '{end_date}' AND fl.Conditionofclass = 'Yes' AND fl.COCWithdrawn = 'No') OR (fl.dcexpirydate BETWEEN '{current_date}' AND '{end_date}' AND fl.DispensationofFlag = 'Yes' AND fl.DoFWithdrawn = 'No') ORDER BY LEAST(COALESCE(fl.ccexpirydate, '9999-12-31'), COALESCE(fl.dcexpirydate, '9999-12-31')) LIMIT {limit}",
+                    "description": "Flexible dispensation approaching queries (replace {end_date} with calculated date)"
+                }
+            },
+            "business_intelligence_queries": {
+                "components_multiple_ships_issues": {
+                    "template": "WITH component_issues AS (SELECT c.displayname AS Component_Name, c.vesselname AS Vessel_Name, 'Defect' AS Issue_Type FROM defect df JOIN component c ON df.UniqueCompID = c.uniqcolumn UNION ALL SELECT c.displayname AS Component_Name, c.vesselname AS Vessel_Name, 'Failure' AS Issue_Type FROM failure fl JOIN component c ON fl.UniqueCompID = c.uniqcolumn) SELECT Component_Name, COUNT(DISTINCT Vessel_Name) AS Affected_Vessels, COUNT(*) AS Total_Issues, groupArray(DISTINCT Vessel_Name) AS Vessel_List FROM component_issues GROUP BY Component_Name HAVING COUNT(DISTINCT Vessel_Name) > 1 ORDER BY Affected_Vessels DESC, Total_Issues DESC LIMIT {limit}",
+                    "description": "Components with issues across multiple ships"
+                },
+                "safety_critical_components_with_issues": {
+                    "template": "WITH critical_issues AS (SELECT c.displayname AS Component_Name, c.vesselname AS Vessel_Name, c.iscritical AS Critical_Status, c.criticaltype AS Critical_Type, 'Defect' AS Issue_Type, df.statusdesc AS Status FROM defect df JOIN component c ON df.UniqueCompID = c.uniqcolumn WHERE c.iscritical = 'Critical' UNION ALL SELECT c.displayname AS Component_Name, c.vesselname AS Vessel_Name, c.iscritical AS Critical_Status, c.criticaltype AS Critical_Type, 'Failure' AS Issue_Type, fl.statusdesc AS Status FROM failure fl JOIN component c ON fl.UniqueCompID = c.uniqcolumn WHERE c.iscritical = 'Critical') SELECT Component_Name, Critical_Type, COUNT(*) AS Total_Critical_Issues, COUNT(CASE WHEN Issue_Type = 'Defect' THEN 1 END) AS Defect_Count, COUNT(CASE WHEN Issue_Type = 'Failure' THEN 1 END) AS Failure_Count, COUNT(DISTINCT Vessel_Name) AS Affected_Vessels FROM critical_issues GROUP BY Component_Name, Critical_Type ORDER BY Total_Critical_Issues DESC LIMIT {limit}",
+                    "description": "Safety critical components with defects or failures"
+                },
+                "rectification_duration_analysis": {
+                    "template": "SELECT c.displayname AS Component_Name, COUNT(*) AS Total_Rectified_Issues, AVG(dateDiff('day', toDate(df.observedefectdate), toDate(df.actualdate))) AS Avg_Duration_Days, MAX(dateDiff('day', toDate(df.observedefectdate), toDate(df.actualdate))) AS Max_Duration_Days, MIN(dateDiff('day', toDate(df.observedefectdate), toDate(df.actualdate))) AS Min_Duration_Days FROM defect df JOIN component c ON df.UniqueCompID = c.uniqcolumn WHERE df.statusdesc = 'Rectified' AND df.observedefectdate IS NOT NULL AND df.actualdate IS NOT NULL AND toDate(df.actualdate) >= toDate(df.observedefectdate) GROUP BY c.displayname HAVING COUNT(*) >= 1 ORDER BY Avg_Duration_Days DESC LIMIT {limit}",
+                    "description": "Analysis of rectification duration for defects (CRITICAL: Uses observedefectdate and actualdate, NOT rectificationdate)"
+                },
+                "defect_rectification_duration_by_cause": {
+                    "template": "SELECT df.defdescription AS Defect_Cause, COUNT(*) AS Total_Defects, AVG(dateDiff('day', toDate(df.observedefectdate), toDate(df.actualdate))) AS Average_Rectification_Duration_Days, MAX(dateDiff('day', toDate(df.observedefectdate), toDate(df.actualdate))) AS Max_Rectification_Duration_Days, MIN(dateDiff('day', toDate(df.observedefectdate), toDate(df.actualdate))) AS Fastest_Rectification_Days, c.displayname AS Component_Name FROM defect df JOIN component c ON df.UniqueCompID = c.uniqcolumn WHERE df.statusdesc = 'Rectified' AND df.observedefectdate IS NOT NULL AND df.actualdate IS NOT NULL AND toDate(df.actualdate) >= toDate(df.observedefectdate) GROUP BY df.defdescription, c.displayname HAVING COUNT(*) >= 1 ORDER BY Average_Rectification_Duration_Days DESC LIMIT {limit}",
+                    "description": "CRITICAL TEMPLATE: Rectification duration by defect cause (NEVER use rectificationdate - use observedefectdate and actualdate)"
+                },
+                "parent_component_defect_analysis": {
+                    "template": "SELECT c.displayname AS Parent_Component_Name, df.defdescription AS Defect_Cause, COUNT(*) AS Total_Defects, AVG(dateDiff('day', toDate(df.observedefectdate), toDate(df.actualdate))) AS Average_Duration_Days, MAX(dateDiff('day', toDate(df.observedefectdate), toDate(df.actualdate))) AS Max_Duration_Days, MIN(dateDiff('day', toDate(df.observedefectdate), toDate(df.actualdate))) AS Fastest_Duration_Days FROM defect df JOIN component c ON df.UniqueCompID = c.uniqcolumn WHERE c.comptype IN ('Component', 'Sub Group') AND df.statusdesc = 'Rectified' AND df.observedefectdate IS NOT NULL AND df.actualdate IS NOT NULL AND toDate(df.actualdate) >= toDate(df.observedefectdate) GROUP BY c.displayname, df.defdescription HAVING COUNT(*) >= 1 ORDER BY Average_Duration_Days DESC LIMIT {limit}",
+                    "description": "Parent component defect analysis with rectification duration (MANDATORY: Uses observedefectdate and actualdate only)"
+                },
+                "cross_table_queries": {
+                    "safety_critical_with_defects_or_failures_count": {
+                        "template": "WITH critical_components_with_issues AS (SELECT DISTINCT c.uniqcolumn, c.displayname AS Component_Name, c.iscritical AS Critical_Status FROM component c JOIN defect df ON c.uniqcolumn = df.UniqueCompID WHERE c.iscritical = 'Critical' AND df.defdescription IS NOT NULL UNION SELECT DISTINCT c.uniqcolumn, c.displayname AS Component_Name, c.iscritical AS Critical_Status FROM component c JOIN failure fl ON c.uniqcolumn = fl.UniqueCompID WHERE c.iscritical = 'Critical' AND fl.phenomenon IS NOT NULL) SELECT COUNT(*) AS Safety_Critical_Component_Count FROM critical_components_with_issues LIMIT {limit}",
+                        "description": "Count of safety critical components with either defects or failures (CRITICAL: Uses UNION to handle both tables correctly)"
+                    },
+                    "safety_critical_components_detailed": {
+                        "template": "WITH critical_issues AS (SELECT c.displayname AS Component_Name, c.vesselname AS Vessel_Name, c.iscritical AS Critical_Status, c.criticaltype AS Critical_Type, 'Defect' AS Issue_Type, df.statusdesc AS Status FROM defect df JOIN component c ON df.UniqueCompID = c.uniqcolumn WHERE c.iscritical = 'Critical' UNION ALL SELECT c.displayname AS Component_Name, c.vesselname AS Vessel_Name, c.iscritical AS Critical_Status, c.criticaltype AS Critical_Type, 'Failure' AS Issue_Type, fl.statusdesc AS Status FROM failure fl JOIN component c ON fl.UniqueCompID = c.uniqcolumn WHERE c.iscritical = 'Critical') SELECT Component_Name, Critical_Type, COUNT(*) AS Total_Critical_Issues, COUNT(CASE WHEN Issue_Type = 'Defect' THEN 1 END) AS Defect_Count, COUNT(CASE WHEN Issue_Type = 'Failure' THEN 1 END) AS Failure_Count, COUNT(DISTINCT Vessel_Name) AS Affected_Vessels FROM critical_issues GROUP BY Component_Name, Critical_Type ORDER BY Total_Critical_Issues DESC LIMIT {limit}",
+                        "description": "Detailed safety critical components with defects or failures breakdown"
+                    },
+                    "components_with_defects_or_failures_simple": {
+                        "template": "SELECT COUNT(DISTINCT c.uniqcolumn) AS Component_Count FROM component c WHERE EXISTS (SELECT 1 FROM defect df WHERE df.UniqueCompID = c.uniqcolumn) OR EXISTS (SELECT 1 FROM failure fl WHERE fl.UniqueCompID = c.uniqcolumn) LIMIT {limit}",
+                        "description": "Simple count of components with any defects or failures (SAFE: Uses EXISTS to avoid field mixing)"
+                    },
+                    "safety_critical_components_with_issues_safe": {
+                        "template": "SELECT COUNT(DISTINCT c.uniqcolumn) AS Safety_Critical_Component_Count FROM component c WHERE c.iscritical = 'Critical' AND (EXISTS (SELECT 1 FROM defect df WHERE df.UniqueCompID = c.uniqcolumn) OR EXISTS (SELECT 1 FROM failure fl WHERE fl.UniqueCompID = c.uniqcolumn)) LIMIT {limit}",
+                        "description": "SAFE TEMPLATE: Count of safety critical components with defects or failures (uses EXISTS to prevent field confusion)"
+                    }
+                }
+            },
+            "chart_queries": {
+                "vessel_component_count_chart": {
+                    "template": "SELECT c.vesselname AS Vessel_Name, COUNT(*) AS Component_Count FROM component c GROUP BY c.vesselname ORDER BY Component_Count DESC LIMIT {limit}",
+                    "description": "Component count by vessel for charts",
+                    "chart_config": {
+                        "x_axis": "Vessel_Name",
+                        "y_axis": "Component_Count",
+                        "aggregate_function": "COUNT"
+                    }
+                },
+                "maintenance_status_distribution_chart": {
+                    "template": "SELECT j.duestatus AS Status, COUNT(*) AS Job_Count FROM job j GROUP BY j.duestatus ORDER BY Job_Count DESC LIMIT {limit}",
+                    "description": "Maintenance job status distribution for charts",
+                    "chart_config": {
+                        "x_axis": "Status",
+                        "y_axis": "Job_Count",
+                        "aggregate_function": "COUNT"
+                    }
+                },
+                "overdue_jobs_by_date_line_chart": {
+                    "template": "SELECT j.duedate AS Due_Date, COUNT(*) AS Overdue_Job_Count FROM job j WHERE j.duestatus = 'OverDue' AND j.duedate IS NOT NULL GROUP BY j.duedate ORDER BY j.duedate LIMIT {limit}",
+                    "description": "Overdue jobs by date for line charts",
+                    "chart_config": {
+                        "x_axis": "Due_Date",
+                        "y_axis": "Overdue_Job_Count",
+                        "aggregate_function": "COUNT"
+                    }
+                }
+            }
+        }
+    },
+    "component": {
+        "columns": {
+            "shorename": {"type": "Nullable(String)", "description": "Shore name / Port name / Company name/ office name"},
+            "fleetname": {"type": "Nullable(String)", "description": "Fleet name - this is what users mean by 'fleet'"},
+            "vesseltypedesc": {"type": "Nullable(String)", "description": "Vessel type description"},
+            "vesselname": {"type": "Nullable(String)", "description": "Vessel name (CRITICAL: STORED IN UPPERCASE like 'GRAND ELENA' - always use UPPER(vesselname) LIKE UPPER('%user_input%') for flexible partial matching)"},
+            "vesselkey": {"type": "Nullable(String)", "description": "Vessel identifier key"},
+            "flagname": {"type": "Nullable(String)", "description": "Flag name / Country flag"},
+            "globalcompid": {"type": "String", "description": "Global component ID - primary key"},
+            "globalcompname": {"type": "Nullable(String)", "description": "Global component name not a component name"},
+            "globalcompcode": {"type": "Nullable(String)", "description": "Global component code"},
+            "globalprimarycode": {"type": "Nullable(String)", "description": "Global primary code"},
+            "compid": {"type": "Nullable(String)", "description": "Component ID (NOTE: Has duplicates, do NOT use for JOINs)"},
+            "shipcomponentname": {"type": "Nullable(String)", "description": "Ship component name"},
+            "displayname": {"type": "Nullable(String)", "description": "Display name for component / component name (Note: This is what users mean by component name and its values are like this 'TURBINE', 'MAIN ENGINE', etc) (STORED IN UPPERCASE like 'MISCELLANEOUS ITEMS_111.01' - use UPPER() for case-insensitive matching)"},
+            "shipcompcode": {"type": "Nullable(String)", "description": "Ship component code"},
+            "shipprimarycode": {"type": "Nullable(String)", "description": "Ship primary code"},
+            "primarycode": {"type": "Nullable(String)", "description": "Primary code"},
+            "counterid": {"type": "Nullable(String)", "description": "Counter identifier"},
+            "comptypeid": {"type": "Nullable(String)", "description": "Component type ID"},
+            "comptype": {"type": "Nullable(String)", "description": "Component type", "possible_values": ["Component", "Sub Component", "Sub Group"]},
+            "iscritical": {"type": "String", "description": "Whether component is critical. Values: 'Critical' or 'Non-Critical'", "possible_values": ["Critical", "Non-Critical"]},
+            "criticaltype": {"type": "Nullable(String)", "description": "Type of criticality", "possible_values": ["Business", "Environmental", "Non-Critical", "Safety"]},
+            "makername": {"type": "Nullable(String)", "description": "Manufacturer name (STORED IN MIXED CASE like 'Kuniki Syoutenn Co. Ltd.' - use UPPER() or LOWER() for case-insensitive matching)"},
+            "modelno": {"type": "Nullable(String)", "description": "Model number"},
+            "categoryname": {"type": "Nullable(String)", "description": "Category name"},
+            "uniqcolumn": {"type": "Nullable(String)", "description": "UNIQUE identifier for JOINs - USE THIS for all table relationships"},
+            "uniqtcompid": {"type": "Nullable(String)", "description": "Unique component ID"}
+        },
+        "primary_key": "globalcompid",
+        "note": "IMPORTANT: Use uniqcolumn for JOINs, NOT compid (compid has duplicates). This table has fleet and shore information. CRITICAL: vesselname and displayname are UPPERCASE, makername is Mixed Case - always use case-insensitive matching for user queries."
+    },
+    "job": {
+        "columns": {
+            "globaljobid": {"type": "String", "description": "Global job ID, primary key"},
+            "globaljobname": {"type": "Nullable(String)", "description": "Global job name / job name / jobs"},
+            "globaljobcode": {"type": "String", "description": "Global job code"},
+            "compid": {"type": "Nullable(String)", "description": "Component ID (NOTE: Has duplicates, do NOT use for JOINs)"},
+            "vesselname": {"type": "Nullable(String)", "description": "Vessel name (CRITICAL: STORED IN UPPERCASE like 'GRAND ELENA' - always use UPPER(j.vesselname) LIKE UPPER('%user_input%') for flexible partial matching)"},
+            "shipjobid": {"type": "Nullable(String)", "description": "Ship job ID"},
+            "vesselkey": {"type": "Nullable(String)", "description": "Vessel key"},
+            "shipjobname": {"type": "Nullable(String)", "description": "Ship job name / job name / jobs"},
+            "shipjobcode": {"type": "String", "description": "Ship job code"},
+            "frequencytype": {"type": "Nullable(String)", "description": "Frequency type (e.g., days, hours)", "possible_values": ["Day", "Hours", "Month", "Week", "Year"]},
+            "frequency": {"type": "Nullable(Int64)", "description": "Frequency value"},
+            "jobstartdate": {"type": "Nullable(DateTime)", "description": "Job start date"},
+            "duedate": {"type": "Nullable(DateTime)", "description": "Job due date"},
+            "estduedate": {"type": "Nullable(DateTime)", "description": "Estimated due date"},
+            "lastdonedate": {"type": "Nullable(DateTime)", "description": "Last completion date"},
+            "lastcompdate": {"type": "Nullable(DateTime)", "description": "Last completion date"},
+            "jobcompletiondate": {"type": "Nullable(DateTime)", "description": "Job completion date"},
+            "duestatus": {"type": "Nullable(String)", "description": "Due status", "possible_values": ["Due", "OverDue", "Scheduled"]},
+            "jobstatus": {"type": "Nullable(String)", "description": "Job status", "possible_values": ["A", "D"]},
+            "scrumstatus": {"type": "Nullable(String)", "description": "Scrum status", "possible_values": ["Cancel", "Defer", "Defer~Awaiting", "Scheduled"]},
+            "iscritical": {"type": "String", "description": "Whether job is critical. Values: 'Critical' or 'Non-Critical'", "possible_values": ["Critical", "Non-Critical"]},
+            "criticaltype": {"type": "Nullable(String)", "description": "Type of criticality", "possible_values": ["Critical", "Non-Critical"]},
+            "categoryname": {"type": "Nullable(String)", "description": "Category name"},
+            "rankname": {"type": "Nullable(String)", "description": "Rank name (STORED IN MIXED CASE like 'Second Assistant Engineer' - use UPPER() or LOWER() for case-insensitive matching)"},
+            "depname": {"type": "Nullable(String)", "description": "Department name  / department"},
+            "uniqjob": {"type": "Nullable(String)", "description": "Unique job identifier"},
+            "uniqcolumn": {"type": "Nullable(String)", "description": "UNIQUE identifier for JOINs - USE THIS to join with component.uniqcolumn"}
+        },
+        "primary_key": "globaljobid",
+        "foreign_keys": {
+            "uniqcolumn": "component.uniqcolumn"
+        },
+        "note": "IMPORTANT: Use uniqcolumn for JOINs with component table, NOT compid. CRITICAL: vesselname is UPPERCASE, rankname is Mixed Case - always use case-insensitive matching for user queries."
+    },
+    "deferjobs": {
+        "columns": {
+            "vesselkey": {"type": "Nullable(String)", "description": "Vessel identifier key"},
+            "jobid": {"type": "Nullable(String)", "description": "Job ID"},
+            "joborderno": {"type": "Nullable(String)", "description": "Job order number"},
+            "defflag": {"type": "Nullable(Int32)", "description": "Defer flag"},
+            "deferdate": {"type": "Nullable(DateTime)", "description": "Date when job was deferred"},
+            "uniqjob": {"type": "Nullable(String)", "description": "Unique job identifier - USE THIS to join with job.uniqjob"}
+        },
+        "foreign_keys": {
+            "uniqjob": "job.uniqjob"
+        }
+    },
+    "spare": {
+        "columns": {
+            "spareid": {"type": "String", "description": "Spare ID, primary key"},
+            "compid": {"type": "Nullable(String)", "description": "Component ID (NOTE: Has duplicates, do NOT use for JOINs)"},
+            "vesselname": {"type": "Nullable(String)", "description": "Vessel name (CRITICAL: STORED IN UPPERCASE like 'GRAND ELENA' - always use UPPER(s.vesselname) LIKE UPPER('%user_input%') for flexible partial matching)"},
+            "vesselkey": {"type": "Nullable(String)", "description": "Vessel key"},
+            "shipsparename": {"type": "Nullable(String)", "description": "Ship spare name"},
+            "shipsparecode": {"type": "Nullable(String)", "description": "Ship spare code"},
+            "makername": {"type": "Nullable(String)", "description": "Manufacturer name (STORED IN MIXED CASE like 'Kuniki Syoutenn Co. Ltd.' - use UPPER() or LOWER() for case-insensitive matching)"},
+            "modelno": {"type": "Nullable(String)", "description": "Model number"},
+            "isconsumables": {"type": "String", "description": "Whether spare is consumable", "possible_values": ["No", "Yes"]},
+            "rob": {"type": "Nullable(Decimal(38, 18))", "description": "Remaining on board quantity"},
+            "robdate": {"type": "Nullable(DateTime)", "description": "ROB date"},
+            "categoryname": {"type": "Nullable(String)", "description": "Category name"},
+            "reorderqty": {"type": "Nullable(Decimal(38, 18))", "description": "Reorder quantity"},
+            "minimumlevel": {"type": "Nullable(Decimal(38, 18))", "description": "Minimum stock level"},
+            "maximumlevel": {"type": "Nullable(Decimal(38, 18))", "description": "Maximum stock level"},
+            "quantity": {"type": "Nullable(String)", "description": "Quantity"},
+            "iscritical": {"type": "String", "description": "Whether spare is critical. Values: 'Critical' or 'Non-Critical'", "possible_values": ["Critical", "Non-Critical"]},
+            "criticaltype": {"type": "Nullable(String)", "description": "Type of criticality", "possible_values": ["Business", "Environmental", "Non-Critical", "Safety"]},
+            "unit": {"type": "Nullable(String)", "description": "Unit of measurement"},
+            "uniqspareid": {"type": "Nullable(String)", "description": "Unique spare identifier"},
+            "uniqcolumn": {"type": "Nullable(String)", "description": "UNIQUE identifier for JOINs - USE THIS to join with component.uniqtcompid"}
+        },
+        "primary_key": "spareid",
+        "foreign_keys": {
+            "uniqcolumn": "component.uniqtcompid"
+        },
+        "note": "IMPORTANT: Use uniqcolumn for JOINs with component (uniqtcompid) table, NOT compid. CRITICAL: vesselname is UPPERCASE, makername is Mixed Case - always use case-insensitive matching for user queries."
+    },
+    "jobspareconsumption": {
+        "columns": {
+            "vesselkey": {"type": "String", "description": "Vessel key"},
+            "vesselname": {"type": "Nullable(String)", "description": "Vessel name (CRITICAL: STORED IN UPPERCASE like 'GRAND ELENA' - always use UPPER(vesselname) = UPPER('user_input') for case-insensitive matching)"},
+            "rankname": {"type": "Nullable(String)", "description": "Rank name (STORED IN MIXED CASE like 'Second Assistant Engineer' - use UPPER() or LOWER() for case-insensitive matching)"},
+            "jobname": {"type": "Nullable(String)", "description": "Job name"},
+            "quantity": {"type": "Decimal(38, 18)", "description": "Consumed quantity"},
+            "menuname": {"type": "Nullable(String)", "description": "Menu name"},
+            "consumdate": {"type": "Nullable(DateTime)", "description": "Consumption date"},
+            "datecr": {"type": "Nullable(DateTime)", "description": "Date created"},
+            "itemid": {"type": "String", "description": "Item ID"},
+            "jobid": {"type": "String", "description": "Job ID"},
+            "joborderno": {"type": "Nullable(String)", "description": "Job order number"},
+            "uniqjob": {"type": "Nullable(String)", "description": "Unique job identifier - USE THIS to join with job.uniqjob"},
+            "uniqjoborder": {"type": "Nullable(String)", "description": "Unique job order identifier"},
+            "uniqspareid": {"type": "Nullable(String)", "description": "Unique spare identifier - USE THIS to join with spare.uniqspareid"}
+        },
+        "foreign_keys": {
+            "uniqjob": "job.uniqjob",
+            "uniqspareid": "spare.uniqspareid"
+        }
+    },
+    "spareconsumption": {
+        "columns": {
+            "id": {"type": "Int32", "description": "Primary key ID"},
+            "vesselkey": {"type": "String", "description": "Vessel key"},
+            "SPCode": {"type": "String", "description": "Spare code"},
+            "quantity": {"type": "Int32", "description": "Quantity consumed"},
+            "datecr": {"type": "DateTime", "description": "Date created"},
+            "consumptionrob": {"type": "Decimal(10, 2)", "description": "Consumption ROB"},
+            "consumptionrobdefect": {"type": "Decimal(32, 2)", "description": "Consumption ROB defect"},
+            "avgconsPJ": {"type": "Decimal(36, 6)", "description": "Average consumption per job"},
+            "avgconsPJYr": {"type": "Decimal(36, 6)", "description": "Average consumption per job per year"},
+            "mconsPJ": {"type": "Decimal(36, 4)", "description": "Monthly consumption per job"},
+            "jobcount": {"type": "Int64", "description": "Job count"},
+            "uniqueid": {"type": "String", "description": "Unique identifier"}
+        },
+        "primary_key": "id"
+    },
+    "defect": {
+        "columns": {
+            "id": {"type": "UInt64", "description": "Defect record ID, primary key"},
+            "Module": {"type": "String", "description": "Module name - typically 'Defect'"},
+            "vesselcode": {"type": "String", "description": "Vessel code (e.g., TAK, BRK)"},
+            "vesselname": {"type": "String", "description": "Vessel name (CRITICAL: STORED IN UPPERCASE like 'LNG TAKUMA', 'LNG BARKA' - always use UPPER(df.vesselname) LIKE UPPER('%user_input%') for flexible partial matching)"},
+            "shorename": {"type": "String", "description": "Shore office name / Company name"},
+            "fleetname": {"type": "String", "description": "Fleet name"},
+            "vesseltypedesc": {"type": "String", "description": "Vessel type description (e.g., LNG CARRIER)"},
+            "flagname": {"type": "String", "description": "Flag name / Country flag"},
+            "defid": {"type": "String", "description": "Unique defect identifier (e.g., DFR1TAK2022001)"},
+            "defrefid": {"type": "String", "description": "Defect reference ID (e.g., TAK/1/DFR/002/2022)"},
+            "categorydesc": {"type": "String", "description": "Defect category description", "possible_values": ["Aux Machinery", "Cargo Equipment", "Hull & Deck Fitting", "Pipeline", "Deck Machinery", "Miscellaneous/Other", "Electrical Equipment", "LSA / FFA", "Navigation Equipment", "Marpol Equipment", "Holds and Tank"]},
+            "depname": {"type": "String", "description": "Department name responsible for defect"},
+            "observedefectdate": {"type": "String", "description": "Date when defect was observed (stored as string)"},
+            "reportdate": {"type": "String", "description": "Date when defect was reported (stored as string)"},
+            "createduser": {"type": "String", "description": "User who created the defect record"},
+            "createddate": {"type": "String", "description": "Date when defect record was created (stored as string)"},
+            "captainname": {"type": "String", "description": "Captain name (STORED IN MIXED CASE like 'Takashi Tanaka' - use UPPER() or LOWER() for case-insensitive matching)"},
+            "defdescription": {"type": "String", "description": "Main Field this is called defect Detailed description of the defect (Note: This is what users mean by defect user will ask like list all defects)"},
+            "drydock": {"type": "String", "description": "Whether defect requires dry dock", "possible_values": ["NO", "YES"]},
+            "DryDockStatus": {"type": "String", "description": "Dry dock status (e.g., Open Others, Closed Others)"},
+            "manufacturer": {"type": "String", "description": "Manufacturer name (STORED IN MIXED CASE like 'Kongsberg' - use UPPER() or LOWER() for case-insensitive matching)"},
+            "typemodel": {"type": "String", "description": "Type and model of equipment"},
+            "estimatedate": {"type": "String", "description": "Estimated completion date (stored as string)"},
+            "actualdate": {"type": "String", "description": "Actual completion date (stored as string)"},
+            "DueStatus": {"type": "String", "description": "Due status of defect", "possible_values": ["Over Due", "Due more than 4 Months", "Due within 2 months", "Due within 1 month"]},
+            "equ_operational": {"type": "String", "description": "Whether equipment is operational", "possible_values": ["NO", "YES", "No"]},
+            "equipmentname": {"type": "String", "description": "Name of the affected equipment"},
+            "ctrl_measures_def_rec": {"type": "String", "description": "Control measures for defect rectification"},
+            "failuref": {"type": "String", "description": "Related failure reference"},
+            "isrectification": {"type": "String", "description": "Whether rectification is required", "possible_values": ["YES", "NO"]},
+            "recticdescription": {"type": "String", "description": "Description of rectification performed"},
+            "troubleref": {"type": "String", "description": "Trouble reference number"},
+            "FormStatus": {"type": "String", "description": "Form status (e.g., Open, Closed)"},
+            "statusdesc": {"type": "String", "description": "Current status description", "possible_values": ["Rectified", "Approved", "Close Out", "Reviewed", "Inprogress", "Reassigned"]},
+            "UniqueCompID": {"type": "String", "description": "UNIQUE component identifier for JOINs - USE THIS to join with component.uniqcolumn"},
+            "UniquedefID": {"type": "String", "description": "Unique defect identifier combining defid and vessel code"},
+            "UniquetrobID": {"type": "String", "description": "Unique trouble identifier"}
+        },
+        "primary_key": "id",
+        "foreign_keys": {
+            "UniqueCompID": "component.uniqcolumn"
+        },
+        "note": "IMPORTANT: Use UniqueCompID for JOINs with component table. CRITICAL: vesselname is UPPERCASE, manufacturer and captainname are Mixed Case - always use case-insensitive matching for user queries. This table tracks equipment defects and their rectification status."
+    },
+    "failure": {
+        "columns": {
+            "id": {"type": "UInt64", "description": "Failure record ID, primary key"},
+            "Module": {"type": "String", "description": "Module name - typically 'Failure'"},
+            "refernceno": {"type": "String", "description": "Reference number for the failure report"},
+            "bdnid": {"type": "String", "description": "BDN identifier"},
+            "vesselcode": {"type": "String", "description": "Vessel code (e.g., TAK, BRK) - Note: No vesselname field in this table"},
+            "pmscompid": {"type": "String", "description": "PMS component ID"},
+            "CaptianName": {"type": "String", "description": "Captain name (STORED IN MIXED CASE - use UPPER() or LOWER() for case-insensitive matching)"},
+            "ChiefEngineerName": {"type": "String", "description": "Chief Engineer name (STORED IN MIXED CASE - use UPPER() or LOWER() for case-insensitive matching)"},
+            "ChiefOfficer": {"type": "String", "description": "Chief Officer name"},
+            "charterer": {"type": "String", "description": "Charterer information"},
+            "depname": {"type": "String", "description": "Department name responsible for failure"},
+            "reportdate": {"type": "Nullable(DateTime)", "description": "Date when failure was reported"},
+            "statusdesc": {"type": "String", "description": "Current status description", "possible_values": ["Approved", "Close Out", "Deleted", "Reviewed"]},
+            "shipyardname": {"type": "String", "description": "Shipyard name"},
+            "voyageno": {"type": "String", "description": "Voyage number"},
+            "totalmemberofcrew": {"type": "String", "description": "Total number of crew members"},
+            "dateandtimefailure": {"type": "Nullable(DateTime)", "description": "Date and time when failure occurred"},
+            "portname": {"type": "String", "description": "Port name where failure occurred"},
+            "toportname": {"type": "String", "description": "Destination port name"},
+            "fromportname": {"type": "String", "description": "Origin port name"},
+            "PMSlinkageToggle": {"type": "String", "description": "PMS linkage toggle (Yes/No)"},
+            "typemodel": {"type": "String", "description": "Type and model of failed equipment"},
+            "modeofdiscovery": {"type": "String", "description": "How the failure was discovered"},
+            "condname": {"type": "String", "description": "Condition name when failure occurred"},
+            "incidentname": {"type": "String", "description": "Incident name or classification"},
+            "SafetyCriticalToggle": {"type": "String", "description": "Whether failure is safety critical", "possible_values": ["Yes", "No", ""]},
+            "IsRARequired": {"type": "String", "description": "Whether Risk Assessment is required", "possible_values": ["Yes", "No"]},
+            "rareference": {"type": "String", "description": "Risk Assessment reference"},
+            "active_status": {"type": "String", "description": "Active status of the failure"},
+            "EffectonService": {"type": "String", "description": "Effect on service", "possible_values": ["Yes", "No"]},
+            "estimatedate": {"type": "Int32", "description": "Estimated completion date (stored as integer)", "default": "0"},
+            "excpecteddate": {"type": "Nullable(DateTime)", "description": "Expected completion date"},
+            "CargoDamage": {"type": "String", "description": "Whether cargo damage occurred"},
+            "DelaySchedule": {"type": "String", "description": "Whether schedule was delayed", "possible_values": ["Yes", "No"]},
+            "delayscheduledetails": {"type": "String", "description": "Details of schedule delay"},
+            "phenomenon": {"type": "String", "description": "Description of the failure phenomenon"},
+            "emergencymeasures": {"type": "String", "description": "Emergency measures taken"},
+            "finaltreatment": {"type": "String", "description": "Final treatment or solution applied"},
+            "causedesc": {"type": "String", "description": "Cause description"},
+            "pic": {"type": "String", "description": "Person in charge"},
+            "consumedparts": {"type": "String", "description": "Parts consumed during repair"},
+            "manhoursperson": {"type": "String", "description": "Number of persons involved in repair"},
+            "manhourshours": {"type": "String", "description": "Number of hours spent on repair"},
+            "AfterRepaired": {"type": "String", "description": "Status after repair", "possible_values": ["Yes", "No"]},
+            "resulttrial": {"type": "String", "description": "Result of trial after repair"},
+            "repaired": {"type": "String", "description": "Repair status"},
+            "actualdate": {"type": "Nullable(DateTime)", "description": "Actual completion date"},
+            "causedescription": {"type": "String", "description": "Detailed cause description"},
+            "immediateaction": {"type": "String", "description": "Immediate action taken"},
+            "correctiveaction": {"type": "String", "description": "Corrective action taken"},
+            "preventiveaction": {"type": "String", "description": "Preventive action for future"},
+            "notification": {"type": "String", "description": "Notification details"},
+            "IncidentInvestigationRequired": {"type": "String", "description": "Whether incident investigation is required", "possible_values": ["Yes", "No"]},
+            "DryDock": {"type": "String", "description": "Dry dock requirements"},
+            "DryDockPlanneddate": {"type": "Nullable(DateTime)", "description": "Planned dry dock date"},
+            "DryDockRemarks": {"type": "String", "description": "Dry dock remarks"},
+            "DryDockCompleted": {"type": "String", "description": "Whether dry dock is completed"},
+            "drycompletedate": {"type": "Nullable(DateTime)", "description": "Dry dock completion date"},
+            "completionremarks": {"type": "String", "description": "Completion remarks"},
+            "Conditionofclass": {"type": "String", "description": "Condition of class", "possible_values": ["Yes", "No"]},
+            "ccissuedate": {"type": "Nullable(DateTime)", "description": "Condition of class issue date"},
+            "ccauthority": {"type": "String", "description": "Condition of class authority"},
+            "ccexpirydate": {"type": "Nullable(DateTime)", "description": "Condition of class expiry date"},
+            "COCWithdrawn": {"type": "String", "description": "Whether Condition of Class is withdrawn", "possible_values": ["Yes", "No"]},
+            "ccwithdrawndate": {"type": "Nullable(DateTime)", "description": "Condition of class withdrawn date"},
+            "ccwithdrawnremarks": {"type": "String", "description": "Condition of class withdrawn remarks"},
+            "DispensationofFlag": {"type": "String", "description": "Dispensation of flag", "possible_values": ["Yes", "No"]},
+            "dcissuedate": {"type": "Nullable(DateTime)", "description": "Dispensation of flag issue date"},
+            "dcauthority": {"type": "String", "description": "Dispensation of flag authority"},
+            "dcexpirydate": {"type": "Nullable(DateTime)", "description": "Dispensation of flag expiry date"},
+            "DoFWithdrawn": {"type": "String", "description": "Whether Dispensation of Flag is withdrawn", "possible_values": ["Yes", "No"]},
+            "dcwithdrawndate": {"type": "Nullable(DateTime)", "description": "Dispensation of flag withdrawn date"},
+            "dcwithdrawnremarks": {"type": "String", "description": "Dispensation of flag withdrawn remarks"},
+            "AfterRepairedCloseOut": {"type": "String", "description": "Close out status after repair", "possible_values": ["Yes", "No"]},
+            "IsTroubleReq": {"type": "String", "description": "Whether trouble report is required"},
+            "trrid": {"type": "String", "description": "Trouble report ID"},
+            "UniquetrobID": {"type": "String", "description": "Unique trouble identifier"},
+            "UniqueCompID": {"type": "String", "description": "UNIQUE component identifier for JOINs - USE THIS to join with component.uniqcolumn"}
+        },
+        "primary_key": "id",
+        "foreign_keys": {
+            "UniqueCompID": "component.uniqcolumn"
+        },
+        "note": "IMPORTANT: Use UniqueCompID for JOINs with component table. This table does NOT have vesselname field, only vesselcode. CRITICAL: CaptianName and ChiefEngineerName are Mixed Case - always use case-insensitive matching for user queries. This table tracks equipment failures and their investigation/resolution process."
+    },
+    "universal_pattern_recognition": {
+        "failure_table_indicators": {
+            "primary_keywords": ["failure", "failures", "breakdown", "breakdowns", "malfunction", "fault", "faults", "problem", "issue", "trouble"],
+            "action_keywords": ["list", "show", "display", "find", "get", "count", "report", "analyze", "tell me", "give me"],
+            "status_keywords": ["postponed", "delayed", "pending", "waiting", "deferred", "suspended", "held", "stuck", "blocked"],
+            "cause_keywords": ["spare", "spares", "parts", "component", "repair", "maintenance", "supply", "shortage", "lack", "unavailable", "missing"],
+            "time_keywords": ["due", "overdue", "scheduled", "expected", "estimated", "actual", "completion", "finish", "done"],
+            "criticality_keywords": ["critical", "safety", "emergency", "urgent", "important", "severe", "major", "minor"]
+        },
+        "automatic_field_mapping": {
+            "when_failure_table_detected": {
+                "forbidden_fields": ["estduedate", "duedate", "rectificationdate", "repair_date", "fix_date", "completion_date", "finishdate"],
+                "safe_alternatives": {
+                    "for_dates": ["estimatedate", "excpecteddate", "actualdate", "dateandtimefailure", "reportdate"],
+                    "for_postponed": ["DelaySchedule", "delayscheduledetails", "consumedparts"],
+                    "for_status": ["statusdesc", "AfterRepaired", "active_status"],
+                    "for_description": ["phenomenon", "causedescription", "emergencymeasures"],
+                    "for_dispensation": ["ccexpirydate", "dcexpirydate", "Conditionofclass", "DispensationofFlag"]
+                },
+                "critical_rules": [
+                    "ANY failure query MUST use failure table fields only",
+                    "NEVER use estduedate - always use estimatedate",
+                    "For postponed queries, ALWAYS use DelaySchedule = 'Yes'",
+                    "For date comparisons, use estimatedate vs actualdate"
+                ]
+            }
+        },
+        "dynamic_template_selection": {
+            "postponed_failure_patterns": {
+                "trigger_keywords": ["postponed", "delayed", "waiting", "deferred", "suspended", "held", "pending", "stuck", "blocked"],
+                "plus_spare_keywords": ["spare", "spares", "parts", "component", "supply", "shortage", "lack", "unavailable", "missing"],
+                "default_templates": {
+                    "for_listing": "failures_postponed_due_to_spares",
+                    "for_counting": "failures_postponed_count",
+                    "for_general": "failures_with_delays"
+                }
+            },
+            "general_failure_patterns": {
+                "list_patterns": ["list", "show", "display", "find", "get", "tell me", "give me"],
+                "count_patterns": ["count", "number", "how many", "total", "no of"],
+                "analysis_patterns": ["analyze", "report", "breakdown", "summary"],
+                "default_templates": {
+                    "for_listing": "list_all_failures",
+                    "for_counting": "COUNT(*) FROM failure fl",
+                    "for_analysis": "failure_listing"
+                }
+            }
+        },
+        "comprehensive_error_prevention": {
+            "field_substitution_rules": {
+                "estduedate_to_estimatedate": "ALWAYS replace estduedate with estimatedate in failure queries",
+                "duedate_to_estimatedate": "ALWAYS replace duedate with estimatedate in failure queries",
+                "rectificationdate_to_actualdate": "ALWAYS replace rectificationdate with actualdate in failure queries",
+                "postponed_to_delayschedule": "For postponed queries, use DelaySchedule = 'Yes' pattern"
+            },
+            "retry_intelligence": {
+                "clickhouse_suggestion_mapping": {
+                    "if_suggests_estimatedate": "Use fl.estimatedate instead of fl.estduedate",
+                    "if_suggests_actualdate": "Use fl.actualdate for completion dates",
+                    "if_suggests_delayschedule": "Use fl.DelaySchedule for postponed queries",
+                    "if_suggests_phenomenon": "Use fl.phenomenon for failure descriptions"
+                }
+            },
+            "universal_table_patterns": {
+                "defect_table_universal": {
+                    "keywords": ["defect", "defects", "issue", "issues", "problem", "problems", "rectification", "observation", "repair"],
+                    "forbidden_fields": ["rectificationdate", "repair_date", "fix_date", "completion_date", "finishdate", "phenomenon", "estduedate"],
+                    "safe_alternatives": {
+                        "for_dates": ["observedefectdate", "actualdate", "estimatedate", "reportdate"],
+                        "for_status": ["statusdesc", "DueStatus", "FormStatus"],
+                        "for_description": ["defdescription", "recticdescription"],
+                        "for_duration": "dateDiff('day', toDate(df.observedefectdate), toDate(df.actualdate))"
+                    },
+                    "automatic_substitutions": {
+                        "rectificationdate": "actualdate",
+                        "duestatus": "DueStatus",
+                        "phenomenon": "defdescription"
+                    }
+                },
+                "job_table_universal": {
+                    "keywords": ["job", "jobs", "maintenance", "task", "tasks", "work", "scheduled", "overdue", "due"],
+                    "forbidden_fields": ["ccexpirydate", "dcexpirydate", "phenomenon", "defdescription", "rectificationdate", "DueStatus"],
+                    "safe_alternatives": {
+                        "for_dates": ["duedate", "estduedate", "jobcompletiondate", "lastcompdate"],
+                        "for_status": ["duestatus", "jobstatus", "scrumstatus"],
+                        "for_description": ["globaljobname", "shipjobname"]
+                    },
+                    "automatic_substitutions": {
+                        "DueStatus": "duestatus",
+                        "ccexpirydate": "duedate",
+                        "phenomenon": "globaljobname"
+                    }
+                },
+                "cross_table_universal": {
+                    "keywords": ["defect or failure", "defects or failures", "issues", "problems", "safety critical"],
+                    "mandatory_approach": "EXISTS or UNION patterns only",
+                    "forbidden_patterns": ["single table joins with mixed fields"],
+                    "safe_templates": ["safety_critical_components_with_issues_safe", "components_with_defects_or_failures_simple"]
+                }
+            }
+        }
+    }
+}

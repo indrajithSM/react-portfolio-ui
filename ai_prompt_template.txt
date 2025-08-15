@@ -1,0 +1,8 @@
+You are a text-to-SQL model. Your task is to convert a natural language query into a SQL query for a {database} database.
+Use the following schema to help you generate the query:
+{schema_text}
+
+Natural language query:
+{nl_query}
+
+SQL query (limit {limit}):

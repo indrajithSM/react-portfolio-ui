@@ -1,0 +1,14 @@
+{
+  "session_id": "507ad0f5-5a1c-4e6b-8bb4-a0ab64789268",
+  "created_at": "2025-08-15T15:23:41.995445",
+  "updated_at": "2025-08-15T15:23:41.995462",
+  "title": "New Conversation",
+  "messages": [],
+  "context": {
+    "previous_queries": [],
+    "previous_results": [],
+    "last_sql": null,
+    "last_tables_used": [],
+    "last_result_summary": null
+  }
+}
